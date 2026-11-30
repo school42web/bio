@@ -311,51 +311,8 @@
 
     const defaultData = {
       users: [
-        { id: 1, username: "admin", password: "1234", role: "ADMIN", fullName: "Системийн Админ" },
-        { id: 2, username: "teacher1", password: "1234", role: "TEACHER", fullName: "Б. Болд" },
-        { id: 3, username: "teacher2", password: "1234", role: "TEACHER", fullName: "Д. Сараа" },
-        { id: 4, username: "student1", password: "1234", role: "STUDENT", fullName: "Г. Тэмүүлэн" },
-        { id: 5, username: "student2", password: "1234", role: "STUDENT", fullName: "Э. Анужин" }
-      ],
-      teachers: [
-        { userId: 2, subject: "Математик", homeroomClass: "10А", teachingClasses: ["10А", "10Б"], experienceYears: 8, degree: "Заах аргач" },
-        { userId: 3, subject: "Физик", homeroomClass: "Ангигүй", teachingClasses: ["10А", "11А"], experienceYears: 12, degree: "Тэргүүлэх" }
-      ],
-      students: [
-        { userId: 4, className: "10А" },
-        { userId: 5, className: "10А" }
-      ],
-      items: [
-        {
-          id: 101,
-          teacherId: 2,
-          subject: "Математик",
-          targetClass: "10А",
-          category: "HOMEWORK", // CURRICULUM, HOMEWORK, MATERIAL
-          title: "Квадрат тэгшитгэлийн бодлогууд",
-          description: "Сурах бичгийн 45-р хуудасны 1-6 дугаар бодлогыг бодно.",
-          checkMethod: "ONLINE", // IN_PERSON, ONLINE
-          attachedFileName: "kvadrat_tegshitgel_bodlogo.pdf",
-          attachedFileSize: "420 KB",
-          createdAt: "2026-11-28",
-          dueDate: "2026-12-03",
-          readByStudentIds: []
-        },
-        {
-          id: 102,
-          teacherId: 3,
-          subject: "Физик",
-          targetClass: "10А",
-          category: "MATERIAL",
-          title: "Ньютоны хуулиудын танилцуулга",
-          description: "Хичээлийн өмнө уншиж танилцана уу.",
-          checkMethod: "IN_PERSON",
-          attachedFileName: "",
-          attachedFileSize: "",
-          createdAt: "2026-11-29",
-          dueDate: "2026-12-02",
-          readByStudentIds: []
-        }
+        { id: 1, username: "biomongol", password: "teachbio", role: "ADMIN", fullName: "Системийн Админ" },
+      
       ]
     };
 
