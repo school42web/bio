@@ -1,1 +1,1010 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сургуулийн Удирдлага & Багшийн Ажлын Бүртгэлийн Систем</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --sidebar-w: 250px;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Login View */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+    .login-card h1 { font-size: 22px; margin-bottom: 6px; }
+    .login-card p.sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 80px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; width: auto; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .demo-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .demo-box small { color: var(--muted); display: block; margin-bottom: 8px; }
+    .demo-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .demo-btn {
+      padding: 8px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .demo-btn:hover { background: #e2e8f0; }
+
+    /* App Layout */
+    .app-shell { display: none; min-height: 100vh; }
+    .app-shell.active { display: flex; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+    }
+    .brand {
+      padding: 18px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand span { display: block; font-size: 12px; color: #94a3b8; font-weight: 400; margin-top: 2px; }
+
+    .nav-section { padding: 14px 12px 6px; font-size: 11px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; }
+    .nav-list { list-style: none; padding: 0 8px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #cbd5e1;
+      transition: 0.15s;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-item.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    .badge-count {
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 24px 28px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar h2 { font-size: 22px; }
+    .user-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .stat-card .num { font-size: 28px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 14px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+
+    .radio-row { display: flex; gap: 18px; align-items: center; margin-top: 6px; }
+    .radio-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; margin-bottom: 0; cursor: pointer; }
+
+    .attach-box {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px dashed var(--primary);
+      background: #eff6ff;
+      border-radius: 8px;
+    }
+
+    .task-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .task-meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .tag-online { background: #dbeafe; color: #1d4ed8; }
+    .tag-person { background: #fef3c7; color: #b45309; }
+    .tag-unread { background: #fee2e2; color: #b91c1c; }
+
+    .error-msg { color: var(--danger); font-size: 13px; margin-top: 8px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      .sidebar { position: static; width: 100%; }
+      .main-content { margin-left: 0; }
+      .app-shell.active { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <h1>Нэвтрэх</h1>
+      <p class="sub">Сургуулийн бүртгэл ба сургалтын систем (Бүртгүүлэх шаардлагагүй)</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">Нэвтрэх нэр</label>
+          <input type="text" id="loginUsername" required placeholder="Жишээ: admin, teacher1, student1" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Нууц үг</label>
+          <input type="password" id="loginPassword" required placeholder="Нууц үг" />
+        </div>
+        <button type="submit" class="btn btn-primary">Нэвтрэх</button>
+        <div id="loginError" class="error-msg"></div>
+      </form>
+
+      <div class="demo-box">
+        <small>Шууд нэвтрэх туршилтын эрхүүд:</small>
+        <div class="demo-btns">
+          <button type="button" class="demo-btn" onclick="quickLogin('admin', '1234')">Админ</button>
+          <button type="button" class="demo-btn" onclick="quickLogin('teacher1', '1234')">Багш (Мат)</button>
+          <button type="button" class="demo-btn" onclick="quickLogin('student1', '1234')">Сурагч (10А)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        Сургуулийн Систем
+        <span id="sidebarRoleLabel">Эрх</span>
+      </div>
+
+      <div id="sidebarMenuContainer"></div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-outline btn-sm" style="width:100%; color:#fff; border-color:rgba(255,255,255,0.2);" onclick="logout()">Гарах</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <h2 id="pageTitle">Хянах самбар</h2>
+        <div class="user-pill" id="userInfoPill">Хэрэглэгч</div>
+      </div>
+
+      <div id="viewContainer"></div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "school_system_v2_data";
+
+    const defaultData = {
+      users: [
+        { id: 1, username: "admin", password: "1234", role: "ADMIN", fullName: "Системийн Админ" },
+        { id: 2, username: "teacher1", password: "1234", role: "TEACHER", fullName: "Б. Болд" },
+        { id: 3, username: "teacher2", password: "1234", role: "TEACHER", fullName: "Д. Сараа" },
+        { id: 4, username: "student1", password: "1234", role: "STUDENT", fullName: "Г. Тэмүүлэн" },
+        { id: 5, username: "student2", password: "1234", role: "STUDENT", fullName: "Э. Анужин" }
+      ],
+      teachers: [
+        { userId: 2, subject: "Математик", homeroomClass: "10А", teachingClasses: ["10А", "10Б"], experienceYears: 8, degree: "Заах аргач" },
+        { userId: 3, subject: "Физик", homeroomClass: "Ангигүй", teachingClasses: ["10А", "11А"], experienceYears: 12, degree: "Тэргүүлэх" }
+      ],
+      students: [
+        { userId: 4, className: "10А" },
+        { userId: 5, className: "10А" }
+      ],
+      items: [
+        {
+          id: 101,
+          teacherId: 2,
+          subject: "Математик",
+          targetClass: "10А",
+          category: "HOMEWORK", // CURRICULUM, HOMEWORK, MATERIAL
+          title: "Квадрат тэгшитгэлийн бодлогууд",
+          description: "Сурах бичгийн 45-р хуудасны 1-6 дугаар бодлогыг бодно.",
+          checkMethod: "ONLINE", // IN_PERSON, ONLINE
+          attachedFileName: "kvadrat_tegshitgel_bodlogo.pdf",
+          attachedFileSize: "420 KB",
+          createdAt: "2026-11-28",
+          dueDate: "2026-12-03",
+          readByStudentIds: []
+        },
+        {
+          id: 102,
+          teacherId: 3,
+          subject: "Физик",
+          targetClass: "10А",
+          category: "MATERIAL",
+          title: "Ньютоны хуулиудын танилцуулга",
+          description: "Хичээлийн өмнө уншиж танилцана уу.",
+          checkMethod: "IN_PERSON",
+          attachedFileName: "",
+          attachedFileSize: "",
+          createdAt: "2026-11-29",
+          dueDate: "2026-12-02",
+          readByStudentIds: []
+        }
+      ]
+    };
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
+        return structuredClone(defaultData);
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let db = loadData();
+    let currentUser = null;
+    let currentNav = null;
+
+    function quickLogin(u, p) {
+      document.getElementById("loginUsername").value = u;
+      document.getElementById("loginPassword").value = p;
+      performLogin(u, p);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("loginUsername").value.trim();
+      const p = document.getElementById("loginPassword").value.trim();
+      performLogin(u, p);
+    });
+
+    function performLogin(username, password) {
+      db = loadData();
+      const user = db.users.find(x => x.username === username && x.password === password);
+      const errEl = document.getElementById("loginError");
+      if (!user) {
+        errEl.textContent = "Нэвтрэх нэр эсвэл нууц үг буруу байна.";
+        return;
+      }
+      errEl.textContent = "";
+      currentUser = user;
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.add("active");
+
+      const roleMap = { ADMIN: "Админ", TEACHER: "Багш", STUDENT: "Сурагч" };
+      document.getElementById("sidebarRoleLabel").textContent = `Эрх: ${roleMap[user.role]}`;
+      document.getElementById("userInfoPill").textContent = `${user.fullName} (${roleMap[user.role]})`;
+
+      if (user.role === "ADMIN") {
+        currentNav = "admin_dashboard";
+      } else if (user.role === "TEACHER") {
+        const t = getTeacherProfile(user.id);
+        currentNav = t && t.teachingClasses.length ? `class_${t.teachingClasses[0]}` : "teacher_create";
+      } else {
+        currentNav = "student_all";
+      }
+      renderShell();
+    }
+
+    function logout() {
+      currentUser = null;
+      currentNav = null;
+      document.getElementById("appShell").classList.remove("active");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginForm").reset();
+    }
+
+    function getTeacherProfile(userId) {
+      return db.teachers.find(t => t.userId === userId);
+    }
+
+    function getStudentProfile(userId) {
+      return db.students.find(s => s.userId === userId);
+    }
+
+    function renderShell() {
+      renderSidebar();
+      renderView();
+    }
+
+    function renderSidebar() {
+      const menuEl = document.getElementById("sidebarMenuContainer");
+      let html = "";
+
+      if (currentUser.role === "ADMIN") {
+        html = `
+          <div class="nav-section">Удирдлага</div>
+          <ul class="nav-list">
+            <li class="nav-item ${currentNav === "admin_dashboard" ? "active" : ""}" onclick="setNav('admin_dashboard')">Хянах самбар</li>
+            <li class="nav-item ${currentNav === "admin_register" ? "active" : ""}" onclick="setNav('admin_register')">Бүртгэл үүсгэх</li>
+            <li class="nav-item ${currentNav === "admin_teachers" ? "active" : ""}" onclick="setNav('admin_teachers')">Багш нар (Хичээлээр)</li>
+            <li class="nav-item ${currentNav === "admin_students" ? "active" : ""}" onclick="setNav('admin_students')">Сурагчид (Ангиар)</li>
+          </ul>
+        `;
+      } else if (currentUser.role === "TEACHER") {
+        const t = getTeacherProfile(currentUser.id);
+        const classes = t ? t.teachingClasses : [];
+        html += `<div class="nav-section">Хичээл ордог ангиуд</div><ul class="nav-list">`;
+        classes.forEach(cls => {
+          const key = `class_${cls}`;
+          html += `<li class="nav-item ${currentNav === key ? "active" : ""}" onclick="setNav('${key}')">${cls} анги</li>`;
+        });
+        html += `</ul>`;
+        html += `
+          <div class="nav-section">Ажлын бүртгэл</div>
+          <ul class="nav-list">
+            <li class="nav-item ${currentNav === "teacher_create" ? "active" : ""}" onclick="setNav('teacher_create')">Хөтөлбөр / Даалгавар</li>
+            <li class="nav-item ${currentNav === "teacher_files" ? "active" : ""}" onclick="setNav('teacher_files')">Унших файл (PDF/Word)</li>
+            <li class="nav-item ${currentNav === "teacher_report" ? "active" : ""}" onclick="setNav('teacher_report')">Хугацаат тайлан</li>
+          </ul>
+        `;
+      } else if (currentUser.role === "STUDENT") {
+        const st = getStudentProfile(currentUser.id);
+        const classItems = db.items.filter(i => i.targetClass === st.className);
+        const subjects = [...new Set(classItems.map(i => i.subject))];
+
+        html += `<div class="nav-section">Миний хичээлүүд (${st.className})</div><ul class="nav-list">`;
+        subjects.forEach(subj => {
+          const unreadCount = classItems.filter(i => i.subject === subj && !i.readByStudentIds.includes(currentUser.id)).length;
+          const key = `subj_${encodeURIComponent(subj)}`;
+          html += `
+            <li class="nav-item ${currentNav === key ? "active" : ""}" onclick="setNav('${key}')">
+              <span>${subj}</span>
+              ${unreadCount > 0 ? `<span class="badge-count">${unreadCount}</span>` : ""}
+            </li>
+          `;
+        });
+        html += `</ul>`;
+      }
+
+      menuEl.innerHTML = html;
+    }
+
+    function setNav(navKey) {
+      currentNav = navKey;
+      if (currentUser.role === "STUDENT" && navKey.startsWith("subj_")) {
+        const subj = decodeURIComponent(navKey.replace("subj_", ""));
+        const st = getStudentProfile(currentUser.id);
+        let changed = false;
+        db.items.forEach(item => {
+          if (item.targetClass === st.className && item.subject === subj && !item.readByStudentIds.includes(currentUser.id)) {
+            item.readByStudentIds.push(currentUser.id);
+            changed = true;
+          }
+        });
+        if (changed) saveData(db);
+      }
+      renderShell();
+    }
+
+    function renderView() {
+      const container = document.getElementById("viewContainer");
+      const titleEl = document.getElementById("pageTitle");
+
+      if (currentUser.role === "ADMIN") {
+        if (currentNav === "admin_dashboard") {
+          titleEl.textContent = "Админы хянах самбар";
+          renderAdminDashboard(container);
+        } else if (currentNav === "admin_register") {
+          titleEl.textContent = "Шинэ бүртгэл үүсгэх";
+          renderAdminRegister(container);
+        } else if (currentNav === "admin_teachers") {
+          titleEl.textContent = "Багш нарын хуваарилалт (Хичээлээр)";
+          renderAdminTeachers(container);
+        } else if (currentNav === "admin_students") {
+          titleEl.textContent = "Сурагчдын хуваарилалт (Ангиар)";
+          renderAdminStudents(container);
+        }
+      } else if (currentUser.role === "TEACHER") {
+        const t = getTeacherProfile(currentUser.id);
+        if (currentNav && currentNav.startsWith("class_")) {
+          const cls = currentNav.replace("class_", "");
+          titleEl.textContent = `${cls} анги — Сурагчид & Бүртгэл`;
+          renderTeacherClassView(container, t, cls);
+        } else if (currentNav === "teacher_create") {
+          titleEl.textContent = "Хөтөлбөр болон Даалгавар үүсгэх";
+          renderTeacherCreateForm(container, t, "HOMEWORK");
+        } else if (currentNav === "teacher_files") {
+          titleEl.textContent = "Унших файл үүсгэх (PDF / Word)";
+          renderTeacherCreateForm(container, t, "MATERIAL");
+        } else if (currentNav === "teacher_report") {
+          titleEl.textContent = "Хугацаат мэдээ, тайлан";
+          renderTeacherReport(container, t);
+        }
+      } else if (currentUser.role === "STUDENT") {
+        const st = getStudentProfile(currentUser.id);
+        const subj = currentNav && currentNav.startsWith("subj_") ? decodeURIComponent(currentNav.replace("subj_", "")) : null;
+        titleEl.textContent = subj ? `${subj} хичээл (${st.className})` : `Миний хичээлүүд (${st.className})`;
+        renderStudentSubjectView(container, st, subj);
+      }
+    }
+
+    /* ---------------- ADMIN VIEWS ---------------- */
+    function renderAdminDashboard(container) {
+      const teacherCount = db.teachers.length;
+      const studentCount = db.students.length;
+      container.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div>Нийт бүртгэлтэй багш</div>
+            <div class="num">${teacherCount}</div>
+          </div>
+          <div class="stat-card">
+            <div>Нийт бүртгэлтэй сурагч</div>
+            <div class="num">${studentCount}</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Түргэн үйлдэл</h3>
+          <button class="btn btn-primary btn-sm" onclick="setNav('admin_register')">+ Багш эсвэл Сурагч бүртгэх</button>
+        </div>
+      `;
+    }
+
+    function renderAdminRegister(container) {
+      container.innerHTML = `
+        <div class="card">
+          <h3>Бүртгэлийн төрөл сонгох</h3>
+          <div class="form-group">
+            <label for="regRoleType">Хэрэглэгчийн төрөл</label>
+            <select id="regRoleType" onchange="toggleAdminFormFields()">
+              <option value="TEACHER">Багш бүртгэх</option>
+              <option value="STUDENT">Сурагч бүртгэх</option>
+            </select>
+          </div>
+
+          <form id="adminCreateForm" onsubmit="handleAdminCreate(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Овог нэр</label>
+                <input type="text" id="regFullName" required placeholder="Жишээ: С. Дорж" />
+              </div>
+              <div class="form-group">
+                <label>Нэвтрэх нэр</label>
+                <input type="text" id="regUsername" required placeholder="Жишээ: dorj_t" />
+              </div>
+              <div class="form-group">
+                <label>Нууц үг</label>
+                <input type="password" id="regPassword" required placeholder="Нууц үг" />
+              </div>
+            </div>
+
+            <div id="teacherFields">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Ямар хичээл ордог</label>
+                  <input type="text" id="regSubject" placeholder="Жишээ: Математик, Физик" />
+                </div>
+                <div class="form-group">
+                  <label>Даасан анги (хоосон бол "Ангигүй")</label>
+                  <input type="text" id="regHomeroom" placeholder="Жишээ: 10А эсвэл хоосон" />
+                </div>
+                <div class="form-group">
+                  <label>Ямар ямар ангид орох (таслалаар тусгаарлана)</label>
+                  <input type="text" id="regTeachingClasses" placeholder="Жишээ: 10А, 10Б, 11А" />
+                </div>
+                <div class="form-group">
+                  <label>Ажилласан жил</label>
+                  <input type="number" id="regExpYears" min="0" placeholder="Жишээ: 5" />
+                </div>
+                <div class="form-group">
+                  <label>Зэрэг</label>
+                  <input type="text" id="regDegree" placeholder="Жишээ: Заах аргач, Тэргүүлэх, Зэрэггүй" />
+                </div>
+              </div>
+            </div>
+
+            <div id="studentFields" class="hidden">
+              <div class="form-group">
+                <label>Анги</label>
+                <input type="text" id="regStudentClass" placeholder="Жишээ: 10А" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-sm">Бүртгэл хадгалах</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function toggleAdminFormFields() {
+      const type = document.getElementById("regRoleType").value;
+      document.getElementById("teacherFields").classList.toggle("hidden", type !== "TEACHER");
+      document.getElementById("studentFields").classList.toggle("hidden", type !== "STUDENT");
+    }
+
+    function handleAdminCreate(e) {
+      e.preventDefault();
+      const type = document.getElementById("regRoleType").value;
+      const fullName = document.getElementById("regFullName").value.trim();
+      const username = document.getElementById("regUsername").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+
+      if (db.users.some(u => u.username === username)) {
+        alert("Энэ нэвтрэх нэр аль хэдийн бүртгэгдсэн байна.");
+        return;
+      }
+
+      const newId = Date.now();
+      db.users.push({ id: newId, username, password, role: type, fullName });
+
+      if (type === "TEACHER") {
+        const subject = document.getElementById("regSubject").value.trim() || "Хичээл оруулаагүй";
+        const homeroomRaw = document.getElementById("regHomeroom").value.trim();
+        const homeroomClass = homeroomRaw ? homeroomRaw : "Ангигүй";
+        const teachingClasses = (document.getElementById("regTeachingClasses").value || "")
+          .split(",").map(s => s.trim()).filter(Boolean);
+        const experienceYears = Number(document.getElementById("regExpYears").value || 0);
+        const degree = document.getElementById("regDegree").value.trim() || "Зэрэггүй";
+
+        db.teachers.push({ userId: newId, subject, homeroomClass, teachingClasses, experienceYears, degree });
+      } else {
+        const className = document.getElementById("regStudentClass").value.trim() || "Ангигүй";
+        db.students.push({ userId: newId, className });
+      }
+
+      saveData(db);
+      alert(`${fullName} амжилттай бүртгэгдлээ!`);
+      document.getElementById("adminCreateForm").reset();
+      toggleAdminFormFields();
+    }
+
+    function renderAdminTeachers(container) {
+      const rows = db.teachers.map(t => {
+        const u = db.users.find(x => x.id === t.userId) || {};
+        return `
+          <tr>
+            <td><strong>${t.subject}</strong></td>
+            <td>${u.fullName || ""}</td>
+            <td>${t.homeroomClass}</td>
+            <td>${t.teachingClasses.join(", ") || "-"}</td>
+            <td>${t.experienceYears} жил</td>
+            <td>${t.degree}</td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card">
+          <h3>Багш нар (Заадаг хичээлээр хуваарилсан хүснэгт)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Хичээл</th>
+                <th>Багшийн нэр</th>
+                <th>Даасан анги</th>
+                <th>Ордог ангиуд</th>
+                <th>Ажилласан жил</th>
+                <th>Зэрэг</th>
+              </tr>
+            </thead>
+            <tbody>${rows || "<tr><td colspan='6'>Мэдээлэл алга</td></tr>"}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAdminStudents(container) {
+      const sorted = [...db.students].sort((a, b) => a.className.localeCompare(b.className));
+      const rows = sorted.map(s => {
+        const u = db.users.find(x => x.id === s.userId) || {};
+        return `
+          <tr>
+            <td><strong>${s.className}</strong></td>
+            <td>${u.fullName || ""}</td>
+            <td>${u.username || ""}</td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card">
+          <h3>Сурагчид (Ангиар хуваарилсан хүснэгт)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Анги</th>
+                <th>Сурагчийн нэр</th>
+                <th>Нэвтрэх нэр</th>
+              </tr>
+            </thead>
+            <tbody>${rows || "<tr><td colspan='3'>Мэдээлэл алга</td></tr>"}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ---------------- TEACHER VIEWS ---------------- */
+    function renderTeacherClassView(container, teacher, className) {
+      const classStudents = db.students.filter(s => s.className === className).map(s => {
+        const u = db.users.find(x => x.id === s.userId);
+        return u ? u.fullName : "";
+      }).filter(Boolean);
+
+      const classItems = db.items.filter(i => i.teacherId === currentUser.id && i.targetClass === className);
+
+      container.innerHTML = `
+        <div class="card">
+          <h3>${className} ангийн сурагчид (${classStudents.length})</h3>
+          ${classStudents.length ? `<ul style="padding-left:20px;">${classStudents.map(n => `<li>${n}</li>`).join("")}</ul>` : "<p style='color:var(--muted)'>Энэ ангид сурагч бүртгэгдээгүй байна.</p>"}
+        </div>
+
+        <div class="card">
+          <h3>${className} ангид үүсгэсэн хөтөлбөр, даалгавар, материалууд</h3>
+          ${classItems.length ? classItems.map(renderItemCard).join("") : "<p style='color:var(--muted)'>Одоогоор бүртгэл алга.</p>"}
+        </div>
+      `;
+    }
+
+    function renderTeacherCreateForm(container, teacher, defaultCategory) {
+      const classes = teacher ? teacher.teachingClasses : [];
+      const isMaterialOnly = defaultCategory === "MATERIAL";
+
+      container.innerHTML = `
+        <div class="card">
+          <h3>${isMaterialOnly ? "Унших файл (PDF, Word гэх мэт) үүсгэх" : "Хөтөлбөр / Гэрийн даалгавар / Бие даалт үүсгэх"}</h3>
+          <form onsubmit="handleCreateTask(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Анги сонгох</label>
+                <select id="taskClass" required>
+                  ${classes.map(c => `<option value="${c}">${c}</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Төрөл</label>
+                <select id="taskCategory" onchange="handleCategoryChange()">
+                  <option value="HOMEWORK" ${defaultCategory === "HOMEWORK" ? "selected" : ""}>Гэрийн даалгавар / Бие даалт</option>
+                  <option value="CURRICULUM" ${defaultCategory === "CURRICULUM" ? "selected" : ""}>Хөтөлбөр</option>
+                  <option value="MATERIAL" ${defaultCategory === "MATERIAL" ? "selected" : ""}>Унших файл (PDF, Word)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Гарчиг</label>
+                <input type="text" id="taskTitle" required placeholder="Жишээ: 3-р бүлгийн даалгавар" />
+              </div>
+              <div class="form-group">
+                <label>Шалгах / Дуусах огноо</label>
+                <input type="date" id="taskDueDate" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Тайлбар / Агуулга</label>
+              <textarea id="taskDesc" placeholder="Дэлгэрэнгүй заавар, тайлбар бичнэ..."></textarea>
+            </div>
+
+            <div id="checkMethodBlock" class="form-group ${isMaterialOnly ? "hidden" : ""}">
+              <label>Авах / Шалгах хэлбэр</label>
+              <div class="radio-row">
+                <label><input type="radio" name="checkMethod" value="IN_PERSON" checked onchange="toggleOnlineAttachment()" /> Биеэр авах</label>
+                <label><input type="radio" name="checkMethod" value="ONLINE" onchange="toggleOnlineAttachment()" /> Онлайнаар авах</label>
+              </div>
+
+              <div id="onlineAttachBox" class="attach-box hidden">
+                <label for="onlineFileInput">Онлайнаар авах даалгаварт файл хавсаргах (PDF, Word, зураг г.м)</label>
+                <input type="file" id="onlineFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.zip" />
+              </div>
+            </div>
+
+            <div id="materialFileBlock" class="form-group ${isMaterialOnly ? "" : "hidden"}">
+              <label for="materialFileInput">Унших файл сонгох (PDF, Word)</label>
+              <input type="file" id="materialFileInput" accept=".pdf,.doc,.docx" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-sm">Хадгалах & Илгээх</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleCategoryChange() {
+      const cat = document.getElementById("taskCategory").value;
+      const isMat = cat === "MATERIAL";
+      document.getElementById("checkMethodBlock").classList.toggle("hidden", isMat);
+      document.getElementById("materialFileBlock").classList.toggle("hidden", !isMat);
+      if (!isMat) toggleOnlineAttachment();
+    }
+
+    function toggleOnlineAttachment() {
+      const method = document.querySelector('input[name="checkMethod"]:checked')?.value;
+      const box = document.getElementById("onlineAttachBox");
+      if (box) {
+        box.classList.toggle("hidden", method !== "ONLINE");
+      }
+    }
+
+    function handleCreateTask(e) {
+      e.preventDefault();
+      const teacher = getTeacherProfile(currentUser.id);
+      const targetClass = document.getElementById("taskClass").value;
+      const category = document.getElementById("taskCategory").value;
+      const title = document.getElementById("taskTitle").value.trim();
+      const dueDate = document.getElementById("taskDueDate").value;
+      const description = document.getElementById("taskDesc").value.trim();
+
+      let checkMethod = "IN_PERSON";
+      let fileObj = null;
+
+      if (category === "MATERIAL") {
+        fileObj = document.getElementById("materialFileInput")?.files?.[0] || null;
+      } else {
+        checkMethod = document.querySelector('input[name="checkMethod"]:checked')?.value || "IN_PERSON";
+        if (checkMethod === "ONLINE") {
+          fileObj = document.getElementById("onlineFileInput")?.files?.[0] || null;
+        }
+      }
+
+      const attachedFileName = fileObj ? fileObj.name : "";
+      const attachedFileSize = fileObj ? `${Math.max(1, Math.round(fileObj.size / 1024))} KB` : "";
+      const today = new Date().toISOString().slice(0, 10);
+
+      db.items.unshift({
+        id: Date.now(),
+        teacherId: currentUser.id,
+        subject: teacher ? teacher.subject : "Хичээл",
+        targetClass,
+        category,
+        title,
+        description,
+        checkMethod,
+        attachedFileName,
+        attachedFileSize,
+        createdAt: today,
+        dueDate,
+        readByStudentIds: []
+      });
+
+      saveData(db);
+      alert("Амжилттай хадгалагдлаа!");
+      currentNav = `class_${targetClass}`;
+      renderShell();
+    }
+
+    function renderTeacherReport(container, teacher) {
+      const myItems = db.items.filter(i => i.teacherId === currentUser.id);
+      container.innerHTML = `
+        <div class="card">
+          <h3>Хугацаат ажлын тайлан (${currentUser.fullName} — ${teacher ? teacher.subject : ""})</h3>
+          <p style="color:var(--muted); font-size:13px; margin-bottom:14px;">Нийт бүртгэсэн хөтөлбөр, даалгавар, материал: <strong>${myItems.length}</strong></p>
+          <button class="btn btn-success btn-sm" style="margin-bottom:16px;" onclick="exportReportCSV()">Тайлан татах (CSV / Excel)</button>
+          <table>
+            <thead>
+              <tr>
+                <th>Үүсгэсэн огноо</th>
+                <th>Шалгах огноо</th>
+                <th>Анги</th>
+                <th>Төрөл</th>
+                <th>Гарчиг</th>
+                <th>Авах хэлбэр</th>
+                <th>Файл</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${myItems.map(i => `
+                <tr>
+                  <td>${i.createdAt}</td>
+                  <td>${i.dueDate}</td>
+                  <td>${i.targetClass}</td>
+                  <td>${i.category}</td>
+                  <td>${i.title}</td>
+                  <td>${i.category === "MATERIAL" ? "Унших файл" : (i.checkMethod === "ONLINE" ? "Онлайнаар" : "Биеэр")}</td>
+                  <td>${i.attachedFileName ? `${i.attachedFileName} (${i.attachedFileSize})` : "-"}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function exportReportCSV() {
+      const myItems = db.items.filter(i => i.teacherId === currentUser.id);
+      const headers = ["Уусгэсэн огноо", "Шалгах огноо", "Анги", "Хичээл", "Төрөл", "Гарчиг", "Авах хэлбэр", "Хавсралт файл"];
+      const lines = [headers.join(",")];
+      myItems.forEach(i => {
+        const row = [
+          i.createdAt,
+          i.dueDate,
+          i.targetClass,
+          i.subject,
+          i.category,
+          `"${(i.title || "").replaceAll('"', '""')}"`,
+          i.checkMethod,
+          `"${(i.attachedFileName || "").replaceAll('"', '""')}"`
+        ];
+        lines.push(row.join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `teacher_report_${currentUser.username}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ---------------- STUDENT VIEWS ---------------- */
+    function renderStudentSubjectView(container, student, subject) {
+      const list = db.items.filter(i => i.targetClass === student.className && (!subject || i.subject === subject));
+      container.innerHTML = `
+        <div class="card">
+          <h3>${subject ? `${subject} хичээлийн мэдээллүүд` : "Бүх хичээлийн мэдээллүүд"}</h3>
+          ${list.length ? list.map(renderItemCard).join("") : "<p style='color:var(--muted)'>Одоогоор мэдээлэл алга.</p>"}
+        </div>
+      `;
+    }
+
+    function renderItemCard(item) {
+      const catLabel = item.category === "CURRICULUM" ? "Хөтөлбөр" : (item.category === "MATERIAL" ? "Унших файл" : "Даалгавар");
+      const methodBadge = item.category === "MATERIAL"
+        ? `<span class="tag">PDF / Word Материал</span>`
+        : (item.checkMethod === "ONLINE"
+          ? `<span class="tag tag-online">Онлайнаар авах</span>`
+          : `<span class="tag tag-person">Биеэр авах</span>`);
+
+      const fileHtml = item.attachedFileName
+        ? `<div style="margin-top:8px; font-size:13px; color:#1d4ed8;">📎 Хавсралт файл: <strong>${item.attachedFileName}</strong> (${item.attachedFileSize})</div>`
+        : "";
+
+      return `
+        <div class="task-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>${item.title}</strong>
+            <div>
+              <span class="tag">${catLabel}</span>
+              ${methodBadge}
+            </div>
+          </div>
+          <p style="margin-top:6px; font-size:14px;">${item.description || ""}</p>
+          ${fileHtml}
+          <div class="task-meta">
+            <span>Хичээл: <strong>${item.subject}</strong></span>
+            <span>Анги: <strong>${item.targetClass}</strong></span>
+            <span>Үүсгэсэн: ${item.createdAt}</span>
+            <span>Шалгах: <strong>${item.dueDate}</strong></span>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
